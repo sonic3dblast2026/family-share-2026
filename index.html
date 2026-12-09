@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Семейный доступ</title>
+<style>
+body { font-family: -apple-system, Segoe UI, Roboto, sans-serif; background: #101418; color: #e8ecf0; margin: 0; padding: 16px; line-height: 1.55; }
+.wrap { max-width: 640px; margin: 0 auto; }
+h1 { font-size: 1.5rem; } h2 { font-size: 1.2rem; margin-top: 2rem; border-bottom: 1px solid #2a3138; padding-bottom: 6px; }
+.card { background: #1a2027; border-radius: 12px; padding: 16px; margin: 12px 0; }
+a.btn, button.btn { display: inline-block; background: #2f6fed; color: #fff; padding: 12px 18px; border-radius: 10px; text-decoration: none; border: none; font-size: 1rem; margin: 6px 6px 6px 0; cursor: pointer; }
+button.btn2 { background: #39424e; }
+img.qr { width: 190px; height: 190px; background: #fff; padding: 8px; border-radius: 10px; margin: 6px 10px 6px 0; }
+small { color: #9aa5b1; } .step { margin: 10px 0 10px 4px; } .num { display: inline-block; background: #2f6fed; color: #fff; width: 24px; height: 24px; border-radius: 50%; text-align: center; line-height: 24px; margin-right: 8px; font-size: .9rem; }
+.note { background: #26303a; border-left: 3px solid #2f6fed; padding: 10px 12px; border-radius: 6px; font-size: .92rem; }
+.qrlabel { font-size: .85rem; color: #9aa5b1; display: block; margin-top: 4px;}
+</style>
+</head>
+<body><div class="wrap">
+<h1>Семейный доступ в интернет</h1>
+<p>Выберите своё устройство и следуйте шагам. Всё занимает 1&ndash;2 минуты.</p>
+
+<h2>Телефон или планшет Android</h2>
+<div class="card">
+<div class="step"><span class="num">1</span>Установите приложение <b>v2rayNG</b>:
+<a class="btn" href="https://play.google.com/store/apps/details?id=com.v2ray.ang">Play Market</a>
+<a class="btn btn2" href="https://github.com/2dust/v2rayNG/releases">APK с GitHub</a></div>
+<div class="step"><span class="num">2</span>Откройте приложение, нажмите <b>+</b> вверху &rarr; <b>Сканировать QR-код</b> и отсканируйте оба кода ниже по очереди:</div>
+<div>
+<img class="qr" src="qr-fra.png" alt="QR 1"><span class="qrlabel">Сервер 1 &mdash; основной</span>
+<img class="qr" src="qr-ams.png" alt="QR 2"><span class="qrlabel">Сервер 2 &mdash; резервный</span>
+</div>
+<div class="step"><span class="num">3</span>Выберите сервер 1 в списке и нажмите круглую кнопку <b>V</b> внизу &mdash; подключено. Если первый не ожил &mdash; переключитесь на второй.</div>
+<div class="note">Не сканер, а вручную: в приложении + &rarr; импорт из буфера, предварительно скопировав ссылку:
+<button class="btn btn2" onclick="cp(0,this)">Копировать ссылку 1</button>
+<button class="btn btn2" onclick="cp(1,this)">Копировать ссылку 2</button></div>
+</div>
+
+<h2>iPhone или iPad</h2>
+<div class="card">
+<div class="step"><span class="num">1</span>Установите из App Store приложение <b>Streisand</b> (или V2Box / FoXray).</div>
+<div class="step"><span class="num">2</span>В Streisand нажмите <b>+</b> &rarr; <b>Сканировать QR</b> (или «Импорт из буфера») и добавьте оба сервера с кодов выше.</div>
+<div class="step"><span class="num">3</span>Включите переключатель на главном экране &mdash; подключено.</div>
+</div>
+
+<h2>Компьютер Windows</h2>
+<div class="card">
+<div class="step"><span class="num">1</span><a class="btn" href="windows-setup.zip">Скачать пакет установки</a></div>
+<div class="step"><span class="num">2</span>Распакуйте zip в любую папку и запустите <b>install.bat</b> (двойной клик). Если Windows покажет синее предупреждение SmartScreen &mdash; нажмите «Подробнее» &rarr; «Выполнить в любом случае»: программа не подписана, это нормально.</div>
+<div class="step"><span class="num">3</span>Готово: браузер и приложения уже работают через доступ. Проверка: откройте youtube.com.</div>
+<div class="note">Что делает установка: запускает фоновый невидимый модуль доступа с автозапуском и включает системный прокси. <b>Русские сайты, банки и госуслуги идут напрямую</b>, как раньше. Лучший сервер выбирается автоматически. Удаление: uninstall.bat в папке %LOCALAPPDATA%\ProxyClient.</div>
+</div>
+
+<h2>Если что-то не работает</h2>
+<div class="card">
+<div class="step">&bull; Банковское приложение на Android/iPhone ругается &mdash; в настройках приложения доступа можно исключить его (v2rayNG: значок шестерёнки &rarr; «Выбор приложений»).</div>
+<div class="step">&bull; Один сервер не отвечает &mdash; переключитесь на второй: они дублируют друг друга.</div>
+<div class="step">&bull; Совсем ничего не помогает &mdash; напишите владельцу этой страницы.</div>
+</div>
+<p><small>Страница для личного пользования семьи. Не публикуйте ссылку.</small></p>
+</div>
+<script>
+var C = {
+f: ["dmxlc3M6Ly9lMjAyZmFlMy0wODkzLTQ2MWEtYmYx","Ny1hMjI5YjJmMzBlN2VAMTk5LjI0Ny4yMy4yMjM6","NDQzP3NlY3VyaXR5PXJlYWxpdHkmZW5jcnlwdGlv","bj1ub25lJmZsb3c9eHRscy1ycHJ4LXZpc2lvbiZz","bmk9d3d3LnNhbXN1bmcuY29tJmZwPWZpcmVmb3gm","cGJrPWF6NEFtTnhBTnE4NVVHeTdRcHJoU3U5djBC","OHBTNlBBNTlSUnVJWGM2M28mc2lkPTdmM2E5MWMy","ZTA0YmQ2ODUmdHlwZT10Y3AjRVUtMS1NYWlu"],
+a: ["dmxlc3M6Ly9lMjAyZmFlMy0wODkzLTQ2MWEtYmYx","Ny1hMjI5YjJmMzBlN2VANzguMTQxLjIxOS4yNDo0","NDM/c2VjdXJpdHk9cmVhbGl0eSZlbmNyeXB0aW9u","PW5vbmUmZmxvdz14dGxzLXJwcngtdmlzaW9uJnNu","aT13d3cuc2Ftc3VuZy5jb20mZnA9ZmlyZWZveCZw","Yms9YXo0QW1OeEFOcTg1VUd5N1FwcmhTdTl2MEI4","cFM2UEE1OVJSdUlYYzYzbyZzaWQ9N2YzYTkxYzJl","MDRiZDY4NSZ0eXBlPXRjcCNFVS0yLVJlc2VydmU="]
+};
+function dec(which){ var arr = which===0 ? C.f : C.a; return atob(arr.join('')); }
+function cp(which, btn){
+  var t = dec(which);
+  navigator.clipboard.writeText(t).then(function(){
+    btn.textContent = 'Скопировано!';
+    setTimeout(function(){ btn.textContent = which===0?'Копировать ссылку 1':'Копировать ссылку 2'; }, 1500);
+  });
+}
+</script>
+</body></html>
