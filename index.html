@@ -13,6 +13,7 @@ code.lnk{display:block;word-break:break-all;background:#1a2236;padding:10px;bord
 .qrs img{width:220px;height:220px;background:#fff;border-radius:10px;padding:6px}
 button.dl{display:inline-block;background:#2f7d4f;color:#fff;border:0;border-radius:10px;padding:14px 22px;font-size:1.05em;cursor:pointer;margin:8px 0}
 button.dl:active{transform:scale(.98)}
+button.cp{display:inline-block;background:#2f6dbf;color:#fff;border:0;border-radius:10px;padding:12px 18px;margin:6px 0;font-size:1.02em;cursor:pointer}
 .note{color:#9aa7c2;font-size:.9em}
 #gate{max-width:380px;margin:15vh auto 0;text-align:center}
 #gate input{width:100%;padding:13px;font-size:1.1em;border-radius:10px;border:1px solid #2a3550;background:#1a2236;color:#e8ecf4;box-sizing:border-box}
@@ -53,7 +54,25 @@ async function unlock(){
     document.getElementById("content").style.display="block";
     sessionStorage.setItem("fk",pw);
     bindDl(pw);
+    bindCp();
   }catch(e){err.textContent="Неверный пароль";}
+}
+function bindCp(){
+  document.querySelectorAll("button.cp").forEach(b=>{
+    b.onclick=async()=>{
+      const t=b.textContent;
+      try{
+        await navigator.clipboard.writeText(b.dataset.vless);
+        b.textContent="Скопировано! Теперь в приложение";
+      }catch(e){
+        const ta=document.createElement("textarea");
+        ta.value=b.dataset.vless;document.body.appendChild(ta);
+        ta.select();document.execCommand("copy");ta.remove();
+        b.textContent="Скопировано! Теперь в приложение";
+      }
+      setTimeout(()=>{b.textContent=t},3500);
+    };
+  });
 }
 function bindDl(pw){
   document.querySelectorAll("button.dl").forEach(b=>{
