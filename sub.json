@@ -1,0 +1,229 @@
+{
+ "remarks": "Family Auto",
+ "log": {
+  "loglevel": "warning"
+ },
+ "inbounds": [
+  {
+   "protocol": "socks",
+   "listen": "127.0.0.1",
+   "port": 1080,
+   "tag": "socks-in",
+   "settings": {
+    "udp": true
+   },
+   "sniffing": {
+    "enabled": true,
+    "destOverride": [
+     "http",
+     "tls",
+     "quic"
+    ]
+   }
+  }
+ ],
+ "outbounds": [
+  {
+   "protocol": "vless",
+   "tag": "auto",
+   "settings": {
+    "vnext": [
+     {
+      "address": "auto.artkul2026.ru",
+      "port": 443,
+      "users": [
+       {
+        "id": "e202fae3-0893-461a-bf17-a229b2f30e7e",
+        "flow": "xtls-rprx-vision",
+        "encryption": "none"
+       }
+      ]
+     }
+    ]
+   },
+   "streamSettings": {
+    "network": "tcp",
+    "security": "reality",
+    "realitySettings": {
+     "password": "az4AmNxANq85UGy7QprhSu9v0B8pS6PA59RRuIXc63o",
+     "shortId": "7f3a91c2e04bd685",
+     "fingerprint": "firefox",
+     "spiderX": "/",
+     "serverName": "www.samsung.com"
+    }
+   }
+  },
+  {
+   "protocol": "vless",
+   "tag": "s1",
+   "settings": {
+    "vnext": [
+     {
+      "address": "s1.artkul2026.ru",
+      "port": 443,
+      "users": [
+       {
+        "id": "e202fae3-0893-461a-bf17-a229b2f30e7e",
+        "flow": "xtls-rprx-vision",
+        "encryption": "none"
+       }
+      ]
+     }
+    ]
+   },
+   "streamSettings": {
+    "network": "tcp",
+    "security": "reality",
+    "realitySettings": {
+     "password": "az4AmNxANq85UGy7QprhSu9v0B8pS6PA59RRuIXc63o",
+     "shortId": "7f3a91c2e04bd685",
+     "fingerprint": "firefox",
+     "spiderX": "/",
+     "serverName": "www.samsung.com"
+    }
+   }
+  },
+  {
+   "protocol": "vless",
+   "tag": "s2",
+   "settings": {
+    "vnext": [
+     {
+      "address": "s2.artkul2026.ru",
+      "port": 443,
+      "users": [
+       {
+        "id": "e202fae3-0893-461a-bf17-a229b2f30e7e",
+        "flow": "xtls-rprx-vision",
+        "encryption": "none"
+       }
+      ]
+     }
+    ]
+   },
+   "streamSettings": {
+    "network": "tcp",
+    "security": "reality",
+    "realitySettings": {
+     "password": "az4AmNxANq85UGy7QprhSu9v0B8pS6PA59RRuIXc63o",
+     "shortId": "7f3a91c2e04bd685",
+     "fingerprint": "firefox",
+     "spiderX": "/",
+     "serverName": "www.samsung.com"
+    }
+   }
+  },
+  {
+   "protocol": "freedom",
+   "tag": "direct"
+  }
+ ],
+ "routing": {
+  "domainStrategy": "IPIfNonMatch",
+  "rules": [
+   {
+    "type": "field",
+    "ip": [
+     "geoip:private"
+    ],
+    "outboundTag": "direct"
+   },
+   {
+    "type": "field",
+    "domain": [
+     "domain:chatgpt.com",
+     "domain:openai.com",
+     "domain:oaistatic.com",
+     "domain:oaiusercontent.com",
+     "domain:claude.ai",
+     "domain:anthropic.com",
+     "domain:claudeusercontent.com",
+     "domain:gemini.google.com",
+     "domain:ai.google.dev",
+     "domain:makersuite.google.com",
+     "domain:x.ai",
+     "domain:grok.com",
+     "domain:perplexity.ai",
+     "domain:pplx.ai",
+     "domain:character.ai",
+     "domain:midjourney.com",
+     "domain:suno.com",
+     "domain:instagram.com",
+     "domain:cdninstagram.com",
+     "domain:facebook.com",
+     "domain:fbcdn.net",
+     "domain:meta.com",
+     "domain:messenger.com",
+     "domain:twitter.com",
+     "domain:x.com",
+     "domain:twimg.com",
+     "domain:linkedin.com",
+     "domain:discord.com",
+     "domain:discordapp.com",
+     "domain:discord.gg",
+     "domain:discord.media",
+     "domain:tiktok.com",
+     "domain:tiktokv.com",
+     "domain:tiktokcdn.com",
+     "domain:musical.ly",
+     "domain:snapchat.com",
+     "domain:patreon.com",
+     "domain:youtube.com",
+     "domain:googlevideo.com",
+     "domain:ytimg.com",
+     "domain:ggpht.com",
+     "domain:youtube-nocookie.com",
+     "domain:youtu.be",
+     "domain:meduza.io",
+     "domain:bbc.com",
+     "domain:bbci.co.uk",
+     "domain:svoboda.org",
+     "domain:currenttime.tv",
+     "domain:dw.com",
+     "domain:theins.ru",
+     "domain:novayagazeta.eu",
+     "domain:novayagazeta.ru",
+     "domain:tvrain.ru",
+     "domain:zona.media",
+     "domain:meduza.global",
+     "domain:medium.com",
+     "domain:spotify.com",
+     "domain:notion.so",
+     "domain:canva.com",
+     "domain:wikileaks.org",
+     "domain:archive.org",
+     "domain:proton.me",
+     "domain:protonvpn.com"
+    ],
+    "balancerTag": "best"
+   },
+   {
+    "type": "field",
+    "network": "tcp,udp",
+    "outboundTag": "direct"
+   }
+  ],
+  "balancers": [
+   {
+    "tag": "best",
+    "selector": [
+     "auto",
+     "s1",
+     "s2"
+    ],
+    "strategy": {
+     "type": "leastPing"
+    }
+   }
+  ]
+ },
+ "observatory": {
+  "subjectSelector": [
+   "auto",
+   "s1",
+   "s2"
+  ],
+  "probeUrl": "https://www.gstatic.com/generate_204",
+  "probeInterval": "60s"
+ }
+}

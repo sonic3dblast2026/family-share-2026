@@ -1,0 +1,142 @@
+mixed-port: 7890
+allow-lan: false
+mode: rule
+log-level: warning
+dns:
+  enable: true
+  listen: 0.0.0.0:1053
+  default-nameserver:
+    - 8.8.8.8
+    - 77.88.8.8
+  nameserver:
+    - 8.8.8.8
+    - 77.88.8.8
+proxies:
+  - name: "Авто"
+    type: vless
+    server: auto.artkul2026.ru
+    port: 443
+    uuid: e202fae3-0893-461a-bf17-a229b2f30e7e
+    network: tcp
+    udp: true
+    tls: true
+    flow: xtls-rprx-vision
+    servername: www.samsung.com
+    reality-opts:
+      public-key: az4AmNxANq85UGy7QprhSu9v0B8pS6PA59RRuIXc63o
+      short-id: 7f3a91c2e04bd685
+    client-fingerprint: firefox
+
+  - name: "Сервер 1"
+    type: vless
+    server: s1.artkul2026.ru
+    port: 443
+    uuid: e202fae3-0893-461a-bf17-a229b2f30e7e
+    network: tcp
+    udp: true
+    tls: true
+    flow: xtls-rprx-vision
+    servername: www.samsung.com
+    reality-opts:
+      public-key: az4AmNxANq85UGy7QprhSu9v0B8pS6PA59RRuIXc63o
+      short-id: 7f3a91c2e04bd685
+    client-fingerprint: firefox
+
+  - name: "Сервер 2"
+    type: vless
+    server: s2.artkul2026.ru
+    port: 443
+    uuid: e202fae3-0893-461a-bf17-a229b2f30e7e
+    network: tcp
+    udp: true
+    tls: true
+    flow: xtls-rprx-vision
+    servername: www.samsung.com
+    reality-opts:
+      public-key: az4AmNxANq85UGy7QprhSu9v0B8pS6PA59RRuIXc63o
+      short-id: 7f3a91c2e04bd685
+    client-fingerprint: firefox
+
+proxy-groups:
+  - name: "VPN"
+    type: select
+    proxies:
+      - "Авто-выбор"
+      - "Авто"
+      - "Сервер 1"
+      - "Сервер 2"
+  - name: "Авто-выбор"
+    type: url-test
+    url: https://www.gstatic.com/generate_204
+    interval: 300
+    tolerance: 50
+    proxies:
+      - "Авто"
+      - "Сервер 1"
+      - "Сервер 2"
+rules:
+  - DOMAIN-SUFFIX,chatgpt.com,VPN
+  - DOMAIN-SUFFIX,openai.com,VPN
+  - DOMAIN-SUFFIX,oaistatic.com,VPN
+  - DOMAIN-SUFFIX,oaiusercontent.com,VPN
+  - DOMAIN-SUFFIX,claude.ai,VPN
+  - DOMAIN-SUFFIX,anthropic.com,VPN
+  - DOMAIN-SUFFIX,claudeusercontent.com,VPN
+  - DOMAIN-SUFFIX,gemini.google.com,VPN
+  - DOMAIN-SUFFIX,ai.google.dev,VPN
+  - DOMAIN-SUFFIX,makersuite.google.com,VPN
+  - DOMAIN-SUFFIX,x.ai,VPN
+  - DOMAIN-SUFFIX,grok.com,VPN
+  - DOMAIN-SUFFIX,perplexity.ai,VPN
+  - DOMAIN-SUFFIX,pplx.ai,VPN
+  - DOMAIN-SUFFIX,character.ai,VPN
+  - DOMAIN-SUFFIX,midjourney.com,VPN
+  - DOMAIN-SUFFIX,suno.com,VPN
+  - DOMAIN-SUFFIX,instagram.com,VPN
+  - DOMAIN-SUFFIX,cdninstagram.com,VPN
+  - DOMAIN-SUFFIX,facebook.com,VPN
+  - DOMAIN-SUFFIX,fbcdn.net,VPN
+  - DOMAIN-SUFFIX,meta.com,VPN
+  - DOMAIN-SUFFIX,messenger.com,VPN
+  - DOMAIN-SUFFIX,twitter.com,VPN
+  - DOMAIN-SUFFIX,x.com,VPN
+  - DOMAIN-SUFFIX,twimg.com,VPN
+  - DOMAIN-SUFFIX,linkedin.com,VPN
+  - DOMAIN-SUFFIX,discord.com,VPN
+  - DOMAIN-SUFFIX,discordapp.com,VPN
+  - DOMAIN-SUFFIX,discord.gg,VPN
+  - DOMAIN-SUFFIX,discord.media,VPN
+  - DOMAIN-SUFFIX,tiktok.com,VPN
+  - DOMAIN-SUFFIX,tiktokv.com,VPN
+  - DOMAIN-SUFFIX,tiktokcdn.com,VPN
+  - DOMAIN-SUFFIX,musical.ly,VPN
+  - DOMAIN-SUFFIX,snapchat.com,VPN
+  - DOMAIN-SUFFIX,patreon.com,VPN
+  - DOMAIN-SUFFIX,youtube.com,VPN
+  - DOMAIN-SUFFIX,googlevideo.com,VPN
+  - DOMAIN-SUFFIX,ytimg.com,VPN
+  - DOMAIN-SUFFIX,ggpht.com,VPN
+  - DOMAIN-SUFFIX,youtube-nocookie.com,VPN
+  - DOMAIN-SUFFIX,youtu.be,VPN
+  - DOMAIN-SUFFIX,meduza.io,VPN
+  - DOMAIN-SUFFIX,bbc.com,VPN
+  - DOMAIN-SUFFIX,bbci.co.uk,VPN
+  - DOMAIN-SUFFIX,svoboda.org,VPN
+  - DOMAIN-SUFFIX,currenttime.tv,VPN
+  - DOMAIN-SUFFIX,dw.com,VPN
+  - DOMAIN-SUFFIX,theins.ru,VPN
+  - DOMAIN-SUFFIX,novayagazeta.eu,VPN
+  - DOMAIN-SUFFIX,novayagazeta.ru,VPN
+  - DOMAIN-SUFFIX,tvrain.ru,VPN
+  - DOMAIN-SUFFIX,zona.media,VPN
+  - DOMAIN-SUFFIX,meduza.global,VPN
+  - DOMAIN-SUFFIX,medium.com,VPN
+  - DOMAIN-SUFFIX,spotify.com,VPN
+  - DOMAIN-SUFFIX,notion.so,VPN
+  - DOMAIN-SUFFIX,canva.com,VPN
+  - DOMAIN-SUFFIX,wikileaks.org,VPN
+  - DOMAIN-SUFFIX,archive.org,VPN
+  - DOMAIN-SUFFIX,proton.me,VPN
+  - DOMAIN-SUFFIX,protonvpn.com,VPN
+  - GEOIP,PRIVATE,DIRECT,no-resolve
+  - MATCH,DIRECT
